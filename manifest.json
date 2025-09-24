@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "anon-peek",
+  "version": "1.0",
+  "description": "allows to see post from anonymous sources and adds controls to all video tags",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
