@@ -1,109 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-  <meta charset="UTF-8">
-  <title>Add Video Controls</title>
-<style>
-:root {
-  color-scheme: light dark;
-}
-html {
-  background-color: light-dark(#333, #fff)
-}
-.content {
-  padding: 0;
-}
-    button {
-      width: 150px;
-      padding: 25px;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-    /* CSS */
-    .button-30 {
-      align-items: center;
-      appearance: none;
-      background-color: #FCFCFD;
-      border-radius: 4px;
-      border-width: 0;
-      box-shadow: rgba(45, 35, 66, 0.4) 0 2px 4px,rgba(45, 35, 66, 0.3) 0 7px 13px -3px,#D6D6E7 0 -3px 0 inset;
-      box-sizing: border-box;
-      color: #36395A;
-      cursor: pointer;
-      display: inline-flex;
-      font-family: "JetBrains Mono",monospace;
-      height: 48px;
-      justify-content: center;
-      line-height: 1;
-      list-style: none;
-      overflow: hidden;
-      padding-left: 26px;
-      padding-right: 26px;
-      position: relative;
-      text-align: left;
-      text-decoration: none;
-      transition: box-shadow .15s,transform .15s;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      white-space: nowrap;
-      will-change: box-shadow,transform;
-      font-size: 18px;
-    }
-
-    .button-30:focus {
-      box-shadow: #D6D6E7 0 0 0 1.5px inset, rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
-    }
-
-    .button-30:hover {
-      box-shadow: rgba(45, 35, 66, 0.4) 0 4px 8px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
-      background-color: #fcfcfc;
-    }
-
-    .button-30:active {
-      box-shadow: #D6D6E7 0 3px 7px inset;
-      transform: translateY(1px);
-    }
-
-    /* CSS */
-    .button-54 {
-      font-family: "Open Sans", sans-serif;
-      font-size: 16px;
-      letter-spacing: 2px;
-      text-decoration: none;
-      text-transform: uppercase;
-      color: #000;
-      background-color: white;
-      cursor: pointer;
-      border: 3px solid;
-      padding: 0.25em 0.5em;
-      margin-right: 0.25em;
-      box-shadow: 1px 1px 0px 0px, 2px 2px 0px 0px, 3px 3px 0px 0px, 4px 4px 0px 0px, 5px 5px 0px 0px;
-      position: relative;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-    }
-
-    .button-54:active {
-      box-shadow: 0px 0px 0px 0px;
-      top: 5px;
-      left: 5px;
-    }
-
-    @media (min-width: 768px) {
-      .button-54 {
-        padding: 0.25em 0.75em;
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Video Controls</title>
+    <style>
+      :root {
+        color-scheme: light dark;
       }
-    }
+      html {
+        background: transparent;
+      }
+      .content {
+        padding: 10px 15px;
+      }
 
-</style>
-</head>
-<body>
-  <div class="content">
-    <button class="button-54" id="add-controls-button">⏯️</button>
-    <button class="button-54" id="alternative">🐦 / 🖼️</button>
-  </div>
-  <script src="popup.js"></script>
-</body>
+      @media (min-width: 768px) {
+        .button {
+          padding: 0.25em 0.75em;
+        }
+      }
+      .button {
+        --button-text: #01345c;
+        --button-bg: #fafafa;
+        --button-bg-hover: #d9e0ea;
+        --button-border: #01345c;
+        --button-shadow: #01345c;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 150px;
+        min-height: 44px;
+        padding: 0.7rem 1rem;
+        margin-bottom: 10px;
+
+        box-sizing: border-box;
+        border: 2px solid var(--button-border);
+        border-radius: 13px;
+
+        background-color: var(--button-bg);
+        color: var(--button-text);
+
+        font-family: "Open Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+
+        box-shadow: 0 6px 0 var(--button-shadow);
+        transition:
+          background-color 160ms ease,
+          transform 80ms ease,
+          box-shadow 80ms ease;
+      }
+
+      .button:hover {
+        background-color: var(--button-bg-hover);
+      }
+
+      .button:focus-visible {
+        outline: 3px solid #ff9f1c;
+        outline-offset: 3px;
+      }
+
+      .button:active {
+        transform: translateY(6px);
+        box-shadow: 0 0 0 var(--button-shadow);
+      }
+
+      .button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+        transform: none;
+        box-shadow: 0 4px 0 #8a99a8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <button class="button" id="add-controls-button">⏯️</button>
+      <button class="button" id="alternative">🐦 / 🖼️</button>
+      <button class="button" id="clean-perplexity">🧽</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
 </html>
