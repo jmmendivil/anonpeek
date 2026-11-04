@@ -9,6 +9,12 @@
   const isInstagram = (host) => isDomain(host, 'instagram.com')
   const isTwitter = (host) => isDomain(host, 'x.com') || isDomain(host, 'twitter.com')
 
+  // keep the redirect on the alt site: //evil.com or @evil.com must not change the host
+  const toAlt = (path, alt) => {
+    const url = new URL(path.replace(/^[/\\]+/, '/'), `https://${alt}`)
+    return url.origin === `https://${alt}` ? url : null
+  }
+
   // HOST
   const parsedUrl = new URL(document.location)
   let redirectTo
@@ -19,12 +25,11 @@
     // login flow screen
     if (parsedUrl.search.includes('?next')) {
       const params = new URLSearchParams(parsedUrl.search)
-      const username = params.get('next')
-      altURL = new URL(`https://${INSTAGRAM_ALT}${username}`)
+      altURL = toAlt(params.get('next') ?? '/', INSTAGRAM_ALT)
 
     // public profile page
     } else {
-      altURL = new URL(parsedUrl.pathname, `https://${INSTAGRAM_ALT}`)
+      altURL = toAlt(parsedUrl.pathname, INSTAGRAM_ALT)
     }
 
     redirectTo = altURL
@@ -35,12 +40,11 @@
     // login flow screen
     if (parsedUrl.search.includes('?redirect_after_login')) {
       const params = new URLSearchParams(parsedUrl.search)
-      const username = params.get('redirect_after_login')
-      twitterAltURL = new URL(`https://${TWITTER_ALT}${username}`)
+      twitterAltURL = toAlt(params.get('redirect_after_login') ?? '/', TWITTER_ALT)
 
     // public profile page
     } else {
-      twitterAltURL = new URL(parsedUrl.pathname, `https://${TWITTER_ALT}`)
+      twitterAltURL = toAlt(parsedUrl.pathname, TWITTER_ALT)
     }
 
     redirectTo = twitterAltURL
