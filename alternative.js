@@ -1,55 +1,62 @@
-INSTAGRAM_ALT = 'imginn.com'
-TWITTER_ALT = 'xcancel.com'
+// block scope: a top-level const breaks the script on the second click
+{
+  const INSTAGRAM_ALT = 'imginn.com'
+  // more instances: https://status.d420.de/
+  const TWITTER_ALT = 'nitter.jaydenha.uk'
 
-// HOST
-const parsedUrl = new URL(document.location)
-let redirectTo
+  // exact domain or subdomain, so netflix.com does not match x.com
+  const isDomain = (host, domain) => host === domain || host.endsWith(`.${domain}`)
+  const isInstagram = (host) => isDomain(host, 'instagram.com')
+  const isTwitter = (host) => isDomain(host, 'x.com') || isDomain(host, 'twitter.com')
 
-if (parsedUrl.host.includes('instagram.com')) {
-  let altURL
+  // HOST
+  const parsedUrl = new URL(document.location)
+  let redirectTo
 
-  // login flow screen
-  if (parsedUrl.search.includes('?next')) {
-    const params = new URLSearchParams(parsedUrl.search)
-    const username = params.get('next')
-    altURL = new URL(`https://${INSTAGRAM_ALT}${username}`)
+  if (isInstagram(parsedUrl.hostname)) {
+    let altURL
 
-  // public profile page
-  } else {
-    altURL = new URL(parsedUrl.pathname, `https://${INSTAGRAM_ALT}`)
+    // login flow screen
+    if (parsedUrl.search.includes('?next')) {
+      const params = new URLSearchParams(parsedUrl.search)
+      const username = params.get('next')
+      altURL = new URL(`https://${INSTAGRAM_ALT}${username}`)
+
+    // public profile page
+    } else {
+      altURL = new URL(parsedUrl.pathname, `https://${INSTAGRAM_ALT}`)
+    }
+
+    redirectTo = altURL
+  }
+  if (isTwitter(parsedUrl.hostname)) {
+    let twitterAltURL
+
+    // login flow screen
+    if (parsedUrl.search.includes('?redirect_after_login')) {
+      const params = new URLSearchParams(parsedUrl.search)
+      const username = params.get('redirect_after_login')
+      twitterAltURL = new URL(`https://${TWITTER_ALT}${username}`)
+
+    // public profile page
+    } else {
+      twitterAltURL = new URL(parsedUrl.pathname, `https://${TWITTER_ALT}`)
+    }
+
+    redirectTo = twitterAltURL
   }
 
-  redirectTo = altURL
-}
-if (parsedUrl.host.includes('x.com') || parsedUrl.host.includes('twitter.com')) {
-  let xcancelURL
-
-  // login flow screen
-  if (parsedUrl.search.includes('?redirect_after_login')) {
-    const params = new URLSearchParams(parsedUrl.search)
-    const username = params.get('redirect_after_login')
-    xcancelURL = new URL(`https://${TWITTER_ALT}${username}`)
-
-  // public profile page
-  } else {
-    xcancelURL = new URL(parsedUrl.pathname, `https://${TWITTER_ALT}`)
+  if (redirectTo) {
+    window.location = redirectTo.toString()
   }
 
-  redirectTo = xcancelURL
+  // LINKS
+  const links = document.querySelectorAll('a[href*="instagram.com"], a[href*="x.com"], a[href*="twitter.com"]')
+  if (links.length) {
+    links.forEach(l => {
+      const url = new URL(l.href)
+      if (isInstagram(url.hostname)) l.href = `https://${INSTAGRAM_ALT}${url.pathname}`
+      else if (isTwitter(url.hostname)) l.href = `https://${TWITTER_ALT}${url.pathname}`
+    })
+  }
 }
-
-if (redirectTo) {
-  window.location = redirectTo.toString()
-}
-
-// LINKS
-const links = document.querySelectorAll('a[href*="instagram.com"], a[href*="x.com"], a[href*="twitter.com"]')
-if (links.length) {
-  links.forEach(l => {
-    const url = new URL(l.href)
-    l.href = (url.host.includes('instagram.com'))
-      ? `https://${INSTAGRAM_ALT}${url.pathname}`
-      : `https://${TWITTER_ALT}${url.pathname}`
-  })
-}
-

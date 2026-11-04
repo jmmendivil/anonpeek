@@ -3,11 +3,18 @@
   "name": "anon-peek",
   "version": "1.0",
   "description": "allows to see post from anonymous sources and adds controls to all video tags",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "anon-peek@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icon.png",
-      "48": "icon.png",
       "128": "icon.png"
     }
   },
@@ -16,8 +23,6 @@
     "scripting"
   ],
   "icons": {
-    "16": "icon.png",
-    "48": "icon.png",
     "128": "icon.png"
   }
 }
