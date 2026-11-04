@@ -6,12 +6,26 @@
     <style>
       :root {
         color-scheme: light dark;
+        --text: #111;
+        --bg: #fafafa;
+        --bg-hover: #c8c8c8;
+        --border: var(--text);
+        --shadow: var(--text);
+        --disabled: #8a99a8;
+        --warning: #ff9f1c;
+        --danger: #ab274f;
       }
       html {
         background: transparent;
       }
       .content {
-        padding: 10px 15px;
+        margin: 0;
+        padding: 0.4rem 0.3rem;
+        padding-bottom: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: flex-end;
       }
 
       @media (min-width: 768px) {
@@ -20,32 +34,29 @@
         }
       }
       .button {
-        --button-text: #01345c;
-        --button-bg: #fafafa;
-        --button-bg-hover: #d9e0ea;
-        --button-border: #01345c;
-        --button-shadow: #01345c;
-
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 150px;
-        min-height: 44px;
-        padding: 0.7rem 1rem;
-        margin-bottom: 10px;
+        gap: 0.5rem;
+        width: 9rem;
+        max-width: max-content;
+        min-width: 4.86rem;
+        min-height: 3rem;
+        padding: 0.75rem 1.5rem;
 
         box-sizing: border-box;
-        border: 2px solid var(--button-border);
-        border-radius: 13px;
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
 
-        background-color: var(--button-bg);
-        color: var(--button-text);
+        background-color: var(--bg);
+        color: var(--text);
 
         font-family: "Open Sans", sans-serif;
-        font-size: 1rem;
+        font-size: 0.75rem;
         font-weight: 600;
         line-height: 1.2;
         letter-spacing: 0.08em;
+        text-align: center;
         text-transform: uppercase;
         text-decoration: none;
 
@@ -53,40 +64,83 @@
         user-select: none;
         touch-action: manipulation;
 
-        box-shadow: 0 6px 0 var(--button-shadow);
+        box-shadow: 0 6px 0 var(--shadow);
         transition:
-          background-color 160ms ease,
-          transform 80ms ease,
-          box-shadow 80ms ease;
+          background-color 280ms,
+          transform 120ms,
+          box-shadow 120ms;
+        svg {
+          transition: fill 320ms;
+        }
+        transition-timing-function: cubic-bezier(0.52, 0.4, 0.71, 1.03);
       }
 
       .button:hover {
-        background-color: var(--button-bg-hover);
+        background-color: var(--bg-hover);
+        svg {
+          fill: var(--bg);
+        }
       }
 
       .button:focus-visible {
-        outline: 3px solid #ff9f1c;
+        outline: 3px solid var(--warning);
         outline-offset: 3px;
       }
 
       .button:active {
         transform: translateY(6px);
-        box-shadow: 0 0 0 var(--button-shadow);
+        box-shadow: 0 0 0 var(--shadow);
       }
 
       .button:disabled {
         cursor: not-allowed;
         opacity: 0.55;
         transform: none;
-        box-shadow: 0 4px 0 #8a99a8;
+        border-color: var(--disabled);
+        box-shadow: 0 6px 0 var(--disabled);
+      }
+      .button:disabled:hover {
+        background-color: var(--bg);
+      }
+      .logo-icon {
+        width: 24px;
+        height: 24px;
+        fill: var(--text);
       }
     </style>
   </head>
   <body>
     <div class="content">
-      <button class="button" id="add-controls-button">⏯️</button>
-      <button class="button" id="alternative">🐦 / 🖼️</button>
-      <button class="button" id="clean-perplexity">🧽</button>
+      <button class="button" id="add-controls-button" alt="video controls">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3,5V19L11,12M13,19H16V5H13M18,5V19H21V5" />
+        </svg>
+      </button>
+      <button class="button" id="alternative">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M14.09,10.14L23.03-.02h-2.12l-7.76,8.82L6.96-.02H-.19l9.37,13.34L-.19,23.97H1.93l8.19-9.31,6.54,9.31h7.15l-9.72-13.83h0ZM20.91,22.48h-3.25l-6.47-9.05h0s-.95-1.33-.95-1.33L2.69,1.54h3.25l6.1,8.53.95,1.33,7.92,11.09Z"
+          />
+        </svg>
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M17,0H7C3.14,0,0,3.14,0,7v10c0,3.86,3.14,7,7,7h10c3.86,0,7-3.14,7-7V7c0-3.86-3.14-7-7-7ZM22,17c0,2.76-2.24,5-5,5H7c-2.76,0-5-2.24-5-5V7c0-2.76,2.24-5,5-5h10c2.76,0,5,2.24,5,5v10Z"
+          />
+          <path
+            d="M18,3c-1.38,0-2.5,1.12-2.5,2.5s1.12,2.5,2.5,2.5,2.5-1.12,2.5-2.5-1.12-2.5-2.5-2.5ZM18,6c-.28,0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5Z"
+          />
+          <path
+            d="M12,6.5c-3.03,0-5.5,2.47-5.5,5.5s2.47,5.5,5.5,5.5,5.5-2.47,5.5-5.5-2.47-5.5-5.5-5.5ZM12,15.5c-1.93,0-3.5-1.57-3.5-3.5s1.57-3.5,3.5-3.5,3.5,1.57,3.5,3.5-1.57,3.5-3.5,3.5Z"
+          />
+        </svg>
+      </button>
+      <button class="button" id="clean-perplexity">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z"
+          ></path>
+        </svg>
+      </button>
     </div>
     <script src="popup.js"></script>
   </body>
