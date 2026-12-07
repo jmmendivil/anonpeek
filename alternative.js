@@ -2,7 +2,7 @@
 {
   const INSTAGRAM_ALT = 'imginn.com'
   // more instances: https://status.d420.de/
-  const TWITTER_ALT = 'nitter.r4fo.com'
+  const TWITTER_ALT = 'nitter.netbub.com'
 
   // exact domain or subdomain, so netflix.com does not match x.com
   const isDomain = (host, domain) => host === domain || host.endsWith(`.${domain}`)
