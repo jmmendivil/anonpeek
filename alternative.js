@@ -2,7 +2,7 @@
 {
   const INSTAGRAM_ALT = 'imginn.com'
   // more instances: https://status.d420.de/
-  const TWITTER_ALT = 'nitter.jaydenha.uk'
+  const TWITTER_ALT = 'nitter.r4fo.com'
 
   // exact domain or subdomain, so netflix.com does not match x.com
   const isDomain = (host, domain) => host === domain || host.endsWith(`.${domain}`)
@@ -27,7 +27,7 @@
       const params = new URLSearchParams(parsedUrl.search)
       altURL = toAlt(params.get('next') ?? '/', INSTAGRAM_ALT)
 
-    // public profile page
+      // public profile page
     } else {
       altURL = toAlt(parsedUrl.pathname, INSTAGRAM_ALT)
     }
@@ -42,7 +42,7 @@
       const params = new URLSearchParams(parsedUrl.search)
       twitterAltURL = toAlt(params.get('redirect_after_login') ?? '/', TWITTER_ALT)
 
-    // public profile page
+      // public profile page
     } else {
       twitterAltURL = toAlt(parsedUrl.pathname, TWITTER_ALT)
     }
@@ -55,9 +55,11 @@
   }
 
   // LINKS
-  const links = document.querySelectorAll('a[href*="instagram.com"], a[href*="x.com"], a[href*="twitter.com"]')
+  const links = document.querySelectorAll(
+    'a[href*="instagram.com"], a[href*="x.com"], a[href*="twitter.com"]'
+  )
   if (links.length) {
-    links.forEach(l => {
+    links.forEach((l) => {
       const url = new URL(l.href)
       if (isInstagram(url.hostname)) l.href = `https://${INSTAGRAM_ALT}${url.pathname}`
       else if (isTwitter(url.hostname)) l.href = `https://${TWITTER_ALT}${url.pathname}`
